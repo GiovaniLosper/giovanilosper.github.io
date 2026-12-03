@@ -96,6 +96,8 @@ dd{color:var(--muted);margin-top:8px}
 footer{border-top:1px solid var(--line);padding:96px 0 48px}
 footer .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 footer p{font-size:clamp(32px,5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1.05;max-width:18ch;text-wrap:balance}
+footer .actions{margin-top:0}
+.address{color:var(--muted);overflow-wrap:anywhere}
 footer small{color:var(--muted);margin-top:40px}
 
 @keyframes enter{from{opacity:0;transform:translateY(18px)}}
