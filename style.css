@@ -67,6 +67,7 @@ canvas{width:100%;height:40px;margin:24px 0 16px;filter:drop-shadow(0 0 18px rgb
 .about p,.panel-text p{color:var(--muted)}
 .links{display:flex;gap:20px;margin-top:auto;padding-top:8px;font-weight:650}
 .links a{color:var(--accent)!important}
+#apps .work img{aspect-ratio:16/10;object-fit:cover;object-position:top}
 .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
 .wide .frame{border-bottom:0;border-right:1px solid var(--line)}
 .wide .about{justify-content:center;padding:40px}
