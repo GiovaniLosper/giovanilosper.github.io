@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 668" width="900" height="668"><g transform="translate(264 0) scale(.885)"><path d="M108 262C40 250 22 170 82 138C70 66 160 28 212 70C264 28 356 64 340 140C402 168 382 250 312 262L306 330H114Z" fill="#fffaf0" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 292H306" fill="none" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="92" cy="410" rx="26" ry="36" fill="#d9915c" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="328" cy="410" rx="26" ry="36" fill="#d9915c" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 328H316C340 470 292 566 210 566S80 470 104 328Z" fill="#eaad72" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M136 384q26-34 56-2M228 382q30-32 56 2" fill="none" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M132 356q30-24 60-6M228 350q30-18 60 6" fill="none" stroke="#2a150c" stroke-width="14" stroke-linecap="round"/>
+<path d="M150 488Q210 560 270 488Z" fill="#fffaf0" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210 440C178 414 132 426 112 456C92 484 58 478 54 448C28 500 84 538 134 516C170 500 190 478 210 480C230 478 250 500 286 516C336 538 392 500 366 448C362 478 328 484 308 456C288 426 242 414 210 440Z" fill="#2a150c"/>
+<circle cx="210" cy="424" r="26" fill="#d9915c" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 566Q210 606 310 566L296 600L210 668L124 600Z" fill="#c23a22" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="210" cy="598" r="20" fill="#c23a22" stroke="#2a150c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="30" y="520" width="840" height="136" rx="34" fill="#4a2616" stroke="#e08a4c" stroke-width="10"/>
+<text x="450" y="618" font-family="Georgia,serif" font-style="italic" text-anchor="middle" font-size="96" fill="#f8eedb">Pizza <tspan fill="#e08a4c">Il</tspan> Baffo</text></svg>
