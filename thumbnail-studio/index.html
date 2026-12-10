@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show Thumbnail Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=DM+Serif+Display&family=Inter:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:#15161a;color:#ececf0}
+header{padding:20px 24px;border-bottom:1px solid #2b2d34}
+h1{font-size:1.2rem}
+header p{color:#a6a9b4}
+main{display:grid;grid-template-columns:340px 1fr;align-items:start}
+form{padding:20px 24px;border-right:1px solid #2b2d34}
+fieldset{border:0;margin-bottom:24px}
+legend{font-weight:800;margin-bottom:8px}
+label{display:block;margin-bottom:10px;color:#c9cbd3;font-size:.85rem}
+input,select{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid #3a3d46;border-radius:8px;background:#1e2026;color:#fff;font:inherit}
+input[type=color]{height:40px;padding:3px}
+input[type=file]{font-size:.8rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:600 .85rem Inter,system-ui,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid #3a3d46;background:#1e2026;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#ececf0;color:#15161a;border-color:#ececf0}
+:focus-visible{outline:3px solid #7ab8ff;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.out{padding:20px 24px}
+#grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:6px}
+#grid.wide{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+figure canvas{width:100%;height:auto;display:block;border-radius:10px;background:#222}
+figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.note{color:#a6a9b4;font-size:.8rem;margin-top:24px}
+@media (max-width:760px){main{grid-template-columns:1fr}form{border-right:0;border-bottom:1px solid #2b2d34}#grid.wide{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Show Thumbnail Studio</h1>
+  <p>Set your brand once, type the show details, add product photos and pick a thumbnail.</p>
+</header>
+<main>
+<form id="form" onsubmit="return false">
+  <fieldset>
+    <legend>Your brand</legend>
+    <div class="row" role="group" aria-label="Example sellers">
+      <button type="button" data-preset="0">Example 1</button>
+      <button type="button" data-preset="1">Example 2</button>
+      <button type="button" data-preset="2">Example 3</button>
+    </div>
+    <label>Seller name<input id="seller" maxlength="28"></label>
+    <div class="pair">
+      <label>Main colour<input type="color" id="main"></label>
+      <label>Accent colour<input type="color" id="accent"></label>
+    </div>
+    <label>Lettering<select id="font"><option value="Anton">Tall and loud</option><option value="Archivo Black">Heavy and wide</option><option value="DM Serif Display">Classic</option></select></label>
+    <label>Logo (optional)<input type="file" id="logo" accept="image/*"></label>
+  </fieldset>
+  <fieldset>
+    <legend>This show</legend>
+    <label>Show title<input id="title" maxlength="48"></label>
+    <div class="pair">
+      <label>When<input id="when" maxlength="22"></label>
+      <label>Hook<input id="hook" maxlength="18"></label>
+    </div>
+    <label>Product photos (up to 4)<input type="file" id="photos" accept="image/*" multiple></label>
+    <button type="button" id="clear">Use sample pictures</button>
+  </fieldset>
+</form>
+<section class="out" aria-label="Thumbnail options">
+  <div class="row" role="group" aria-label="Shape">
+    <button type="button" data-shape="tall" aria-pressed="true">Tall 4:5</button>
+    <button type="button" data-shape="wide" aria-pressed="false">Wide 16:9</button>
+  </div>
+  <div id="grid"></div>
+  <p class="note">Everything happens in your browser. Photos are not uploaded anywhere. Example sellers are made up. A sample by Giovani Losper, built with Claude (Anthropic).</p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const FIELDS = ["seller","main","accent","font","title","when","hook"];
+const PRESETS = [
+  {seller:"Cardboard Corner",main:"#1b2a6b",accent:"#ffd23f",font:"Anton",title:"Friday Night Card Breaks",when:"Fri 7 PM",hook:"R1 STARTS"},
+  {seller:"Sole Cupboard",main:"#101010",accent:"#ff5a36",font:"Archivo Black",title:"Sneaker Drop Live",when:"Sat 2 PM",hook:"NEW PAIRS"},
+  {seller:"Attic & Oak",main:"#2f4a3a",accent:"#f1d9b5",font:"DM Serif Display",title:"Vintage Finds Evening",when:"Sun 6 PM",hook:"ONE OF A KIND"}];
+const SIZES = {tall:[1080,1350], wide:[1280,720]};
+let shape = "tall", photos = [], logo = null;
+
+/* ---------- drawing helpers ---------- */
+function rgb(h){ return [1,3,5].map(i => parseInt(h.slice(i,i+2),16)); }
+function lum(h){ const [r,g,b] = rgb(h).map(v => { v/=255; return v<=.03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r+.7152*g+.0722*b; }
+function ratio(a,b){ const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); }
+const on = bg => ratio(bg,"#ffffff") >= ratio(bg,"#111111") ? "#ffffff" : "#111111";
+/* accent text only where it can be read, otherwise plain black or white */
+const pop = (bg,b) => ratio(bg,b.accent) >= 3 ? b.accent : on(bg);
+const mix = (h,to,t) => "#" + rgb(h).map((v,i)=>Math.round(v+(rgb(to)[i]-v)*t).toString(16).padStart(2,"0")).join("");
+const face = (f,s) => `${f==="Anton"||f==="Archivo Black"||f==="DM Serif Display" ? "" : "800 "}${s}px "${f}", Impact, sans-serif`;
+
+function wrap(c,text,max){
+  const out = [];
+  for (const word of text.split(/\s+/)) {
+    const tryLine = out.length ? `${out[out.length-1]} ${word}` : word;
+    if (out.length && c.measureText(tryLine).width <= max) out[out.length-1] = tryLine; else out.push(word);
+  }
+  return out;
+}
+/* largest size at which the text fits the box */
+function fitText(c,text,x,y,w,h,font,colour,align="left",maxLines=3){
+  let size = Math.floor(h), lines;
+  for (; size > 12; size -= 3) {
+    c.font = face(font,size); lines = wrap(c,text,w);
+    if (lines.length <= maxLines && lines.length*size*1.08 <= h && lines.every(l=>c.measureText(l).width<=w)) break;
+  }
+  c.fillStyle = colour; c.textAlign = align; c.textBaseline = "top";
+  const ax = align==="center" ? x+w/2 : x, top = y + (h - lines.length*size*1.08)/2;
+  lines.forEach((l,i)=>c.fillText(l,ax,top+i*size*1.08));
+}
+function pill(c,text,x,y,h,bg,align="left"){
+  if (!text) return;
+  c.font = `800 ${h*.46}px Inter, system-ui, sans-serif`;
+  const w = c.measureText(text).width + h*.9, left = align==="right" ? x-w : align==="center" ? x-w/2 : x;
+  c.fillStyle = bg; c.beginPath(); c.roundRect(left,y,w,h,h/2); c.fill();
+  c.fillStyle = on(bg); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text,left+w/2,y+h/2+1);
+}
+function badge(c,b,x,y,h,colour,maxW){
+  let tx = x;
+  if (logo) { const w = h*logo.width/logo.height, cw = Math.min(w,h*2.4), ch = cw*logo.height/logo.width; c.drawImage(logo,x,y+(h-ch)/2,cw,ch); tx += cw+h*.25; }
+  let size = h*.52; const name = b.seller.toUpperCase(), room = maxW-(tx-x);
+  do c.font = `800 ${size--}px Inter, system-ui, sans-serif`; while (size > h*.25 && c.measureText(name).width > room);
+  c.fillStyle = colour; c.textAlign = "left"; c.textBaseline = "middle";
+  c.fillText(name,tx,y+h/2,room);
+}
+/* product card: photo cropped to fill, or a drawn placeholder */
+function card(c,b,i,cx,cy,w,h,angle=0){
+  c.save(); c.translate(cx,cy); c.rotate(angle*Math.PI/180);
+  c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = w*.09; c.shadowOffsetY = w*.05;
+  c.fillStyle = "#fff"; c.beginPath(); c.roundRect(-w/2,-h/2,w,h,w*.06); c.fill();
+  c.shadowColor = "transparent";
+  const p = w*.045, iw = w-p*2, ih = h-p*2;
+  c.beginPath(); c.roundRect(-iw/2,-ih/2,iw,ih,w*.04); c.clip();
+  const img = photos.length ? photos[i % photos.length] : null;
+  if (img) {
+    const s = Math.max(iw/img.width, ih/img.height);
+    c.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s);
+  } else {
+    const tones = [b.accent, mix(b.main,"#ffffff",.35), mix(b.accent,"#000000",.25), mix(b.main,"#ffffff",.6)];
+    c.fillStyle = tones[i%4]; c.fillRect(-iw/2,-ih/2,iw,ih);
+    c.fillStyle = "rgba(255,255,255,.35)";
+    for (let k=-3;k<4;k++){ c.beginPath(); c.moveTo(k*iw*.28,-ih/2); c.lineTo(k*iw*.28+iw*.12,-ih/2); c.lineTo(k*iw*.28-iw*.25,ih/2); c.lineTo(k*iw*.28-iw*.37,ih/2); c.fill(); }
+    c.fillStyle = on(tones[i%4]); c.beginPath();
+    for (let k=0;k<10;k++){ const r = k%2 ? iw*.12 : iw*.28, a = -Math.PI/2+k*Math.PI/5; c.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
+    c.fill();
+  }
+  c.restore();
+}
+const count = () => photos.length || 3;
+/* spread cards as a hand, middle one on top */
+function fan(c,b,cx,cy,boxW,boxH){
+  const n = count(), ch = Math.min(boxH*.92, boxW*(n===1?.95:.62)*1.4), cw = ch/1.4;
+  const gap = n>1 ? Math.min(cw*.72,(boxW-cw)/(n-1)) : 0;
+  const order = [...Array(n).keys()].sort((p,q)=>Math.abs(q-(n-1)/2)-Math.abs(p-(n-1)/2));
+  for (const i of order) { const k = i-(n-1)/2; card(c,b,i,cx+k*gap,cy+Math.abs(k)*ch*.035,cw,ch,k*7); }
+}
+
+/* ---------- the four layouts ---------- */
+const LAYOUTS = {
+  Spotlight(c,b,W,H){
+    const g = c.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H)*.75);
+    g.addColorStop(0,mix(b.main,"#ffffff",.28)); g.addColorStop(1,b.main); c.fillStyle = g; c.fillRect(0,0,W,H);
+    c.save(); c.translate(W/2,H*.4); c.fillStyle = "rgba(255,255,255,.07)";
+    for (let i=0;i<18;i++){ c.rotate(Math.PI/9); c.beginPath(); c.moveTo(0,0); c.lineTo(W+H,-60); c.lineTo(W+H,60); c.fill(); } c.restore();
+    const u = Math.min(W,H), m = u*.055;
+    fan(c,b,W/2,H*.39,W-m*2,H*.56);
+    badge(c,b,m,m*.7,u*.07,on(b.main),W*.52); pill(c,b.hook,W-m,m*.7,u*.085,b.accent,"right");
+    c.fillStyle = b.accent; c.fillRect(0,H*.7,W,H*.3);
+    fitText(c,b.title.toUpperCase(),m,H*.715,W-m*2,H*.19,b.font,on(b.accent),"center",2);
+    pill(c,b.when,W/2,H*.91,H*.065,b.main,"center");
+  },
+  Split(c,b,W,H){
+    c.fillStyle = b.main; c.fillRect(0,0,W,H);
+    const u = Math.min(W,H), m = u*.06, wide = W>H;
+    c.fillStyle = b.accent; c.beginPath();
+    if (wide) { c.moveTo(W*.58,0); c.lineTo(W,0); c.lineTo(W,H); c.lineTo(W*.46,H); }
+    else { c.moveTo(0,H*.54); c.lineTo(W,H*.44); c.lineTo(W,H); c.lineTo(0,H); }
+    c.fill();
+    badge(c,b,m,m,u*.07,on(b.main),W*(wide?.43:.88));
+    if (wide) { fitText(c,b.title.toUpperCase(),m,H*.2,W*.43,H*.5,b.font,on(b.main),"left",4); pill(c,b.when,m,H*.78,u*.1,b.accent); fan(c,b,W*.76,H*.52,W*.4,H*.74); pill(c,b.hook,W-m,m,u*.09,b.main,"right"); }
+    else { fitText(c,b.title.toUpperCase(),m,H*.12,W-m*2,H*.32,b.font,on(b.main)); fan(c,b,W/2,H*.7,W-m*2,H*.42); pill(c,b.when,m,H-m-u*.08,u*.08,b.main); pill(c,b.hook,W-m,H-m-u*.08,u*.08,b.main,"right"); }
+  },
+  Poster(c,b,W,H){
+    const bg = mix(b.main,"#000000",.45); c.fillStyle = bg; c.fillRect(0,0,W,H);
+    const u = Math.min(W,H), m = u*.055, wide = W>H;
+    c.strokeStyle = b.accent; c.lineWidth = u*.014; c.strokeRect(m*.45,m*.45,W-m*.9,H-m*.9);
+    badge(c,b,m*1.3,m*1.2,u*.06,on(bg),W*.6); pill(c,b.when,W-m*1.3,m*1.2,u*.07,b.accent,"right");
+    fitText(c,b.title.toUpperCase(),m*1.3,H*(wide?.17:.13),W-m*2.6,H*(wide?.4:.38),b.font,pop(bg,b),"center",wide?2:4);
+    const n = count(), areaW = W-m*2.6, gap = u*.025, ch = Math.min(H*(wide?.28:.36), (areaW-gap*(n-1))/n*1.4), cw = ch/1.4;
+    const start = W/2 - (n*cw+(n-1)*gap)/2 + cw/2, cy = H*(wide?.7:.72);
+    for (let i=0;i<n;i++) card(c,b,i,start+i*(cw+gap),cy,cw,ch,0);
+    pill(c,b.hook,W/2,H-m*1.1-u*.07,u*.07,b.accent,"center");
+  },
+  Showcase(c,b,W,H){
+    const u = Math.min(W,H), m = u*.045, wide = W>H, n = count();
+    const bg = mix(b.main,"#ffffff",.9); c.fillStyle = bg; c.fillRect(0,0,W,H);
+    const top = u*.14; c.fillStyle = b.main; c.fillRect(0,0,W,top);
+    badge(c,b,m,top*.2,top*.6,on(b.main),W*.62); pill(c,b.when,W-m,top*.22,top*.56,b.accent,"right");
+    const bandH = H*(wide?.27:.23), areaH = H-top-bandH-m*2;
+    const cols = wide ? n : n<3 ? n : 2, rows = Math.ceil(n/cols);
+    const tw = (W-m*(cols+1))/cols, th = (areaH-m*(rows-1))/rows;
+    for (let i=0;i<n;i++){
+      const r = Math.floor(i/cols), inRow = Math.min(cols,n-r*cols), left = (W-(inRow*tw+(inRow-1)*m))/2;
+      card(c,b,i,left+(i%cols)*(tw+m)+tw/2,top+m+r*(th+m)+th/2,tw,th,0);
+    }
+    c.fillStyle = b.main; c.fillRect(0,H-bandH,W,bandH);
+    c.fillStyle = b.accent; c.fillRect(0,H-bandH,W,u*.016);
+    fitText(c,b.title,m,H-bandH+u*.058,W-m*2,bandH-u*.075,b.font,on(b.main),"center",2);
+    pill(c,b.hook,W/2,H-bandH-u*.04,u*.08,b.accent,"center");
+  }
+};
+
+/* ---------- page ---------- */
+const values = () => Object.fromEntries(FIELDS.map(f => [f,$(f).value]));
+function draw(){
+  const b = values(), [W,H] = SIZES[shape];
+  b.seller = b.seller.trim() || "Your shop"; b.title = b.title.trim() || "Your show title";
+  document.querySelectorAll("#grid canvas").forEach(cv => {
+    cv.width = W; cv.height = H;
+    const c = cv.getContext("2d");
+    LAYOUTS[cv.dataset.layout](c,b,W,H);
+    cv.setAttribute("aria-label",`${cv.dataset.layout} thumbnail for ${b.title}`);
+  });
+  try { localStorage.setItem("thumbs",JSON.stringify(b)); } catch {}
+}
+function download(name){
+  const cv = document.querySelector(`canvas[data-layout="${name}"]`);
+  cv.toBlob(blob => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${$("title").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-") || "show"}-${name.toLowerCase()}-${shape}.png`;
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+}
+$("grid").innerHTML = Object.keys(LAYOUTS).map(n => `<figure><canvas data-layout="${n}" role="img"></canvas><figcaption><span>${n}</span><button type="button" data-save="${n}">Download</button></figcaption></figure>`).join("");
+$("grid").addEventListener("click", e => e.target.dataset.save && download(e.target.dataset.save));
+const fill = v => { FIELDS.forEach(f => { if (v[f] !== undefined) $(f).value = v[f]; }); draw(); };
+const load = file => createImageBitmap(file).catch(() => null);
+$("form").addEventListener("input", e => e.target.type !== "file" && draw());
+$("photos").addEventListener("change", async e => { photos = (await Promise.all([...e.target.files].slice(0,4).map(load))).filter(Boolean); draw(); });
+$("logo").addEventListener("change", async e => { logo = e.target.files[0] ? await load(e.target.files[0]) : null; draw(); });
+$("clear").addEventListener("click", () => { photos = []; $("photos").value = ""; draw(); });
+document.addEventListener("click", e => {
+  const p = e.target.dataset.preset, s = e.target.dataset.shape;
+  if (p !== undefined) { logo = null; $("logo").value = ""; fill(PRESETS[p]); }
+  if (s) { shape = s; document.querySelectorAll("[data-shape]").forEach(b => b.setAttribute("aria-pressed", b.dataset.shape===s)); $("grid").classList.toggle("wide",s==="wide"); draw(); }
+});
+let saved; try { saved = JSON.parse(localStorage.getItem("thumbs")); } catch {}
+if (location.hash === "#wide") document.querySelector('[data-shape="wide"]').click();
+fill(saved || PRESETS[0]);
+/* redraw once the web fonts arrive */
+Promise.all(["Anton","Archivo Black","DM Serif Display","Inter"].map(f => document.fonts.load(`40px "${f}"`))).then(draw, draw);
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
