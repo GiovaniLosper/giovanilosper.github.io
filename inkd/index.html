@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iNK'D Studios: portfolio concept</title>
+<link rel="icon" href="mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0909;--text:#f4eee6;--soft:#c4bab0;--red:#8f0f0c;--red-hi:#d9342b;--line:#2c2422;--pad:clamp(18px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ink);color:var(--text);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+.script{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;text-transform:none;color:var(--red-hi)}
+.btn{display:inline-block;background:var(--red);padding:16px 28px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,transform .1s}
+.btn:hover{background:#b3150f}.btn:active{transform:scale(.97)}
+.btn.line{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(244,238,230,.45)}
+
+nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);gap:20px}
+nav .mark{width:140px}nav .mark img{height:auto}
+nav ul{display:flex;gap:34px;list-style:none;font-weight:500;font-size:15px}
+nav .btn{padding:12px 22px}
+
+/* hero: a moving wall of their work */
+.hero{position:relative;height:100vh;height:100dvh;min-height:640px;overflow:hidden}
+.wall{position:absolute;inset:-4% -2% -4% 34%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:rotate(4deg) scale(1.08)}
+.col{display:flex;flex-direction:column;gap:8px;animation:drift 38s linear infinite}
+.col:nth-child(2){animation-duration:52s;animation-direction:reverse}
+.col:nth-child(3){animation-duration:44s}
+.col img{height:auto;aspect-ratio:3/4;flex:none}
+@keyframes drift{to{transform:translateY(calc(-50% - 4px))}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 30%,rgba(11,9,9,.82) 46%,rgba(11,9,9,.12) 72%),linear-gradient(0deg,var(--ink),transparent 28%)}
+.hero-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:60px var(--pad) 0}
+.hero h1{font-size:clamp(64px,10.4vw,184px)}
+.hero h1 .script{display:block;font-size:.62em;line-height:1.15;padding-bottom:.08em}
+.hero p{color:var(--soft);max-width:27em;margin:18px 0 30px;font-size:19px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+
+.band{background:var(--red);transform:rotate(-1.4deg) scale(1.03);overflow:hidden;position:relative;z-index:2;margin-top:-26px}
+.band div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.band span{font-family:Anton,sans-serif;text-transform:uppercase;font-size:30px;padding:14px 26px;white-space:nowrap}
+.band span::after{content:"✦";margin-left:52px;font-size:.8em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:clamp(80px,9vw,150px) var(--pad) 0}
+h2{font-size:clamp(64px,min(13vw,22vh),230px)}
+h2 .script{font-size:.45em;margin-left:.2em}
+
+.work{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:6.4vw;gap:10px;margin-top:40px}
+.work figure{position:relative;overflow:hidden}
+.work img{transition:transform .5s cubic-bezier(.16,1,.3,1),filter .3s}
+.work figure:hover img{transform:scale(1.06)}
+.work figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Anton,sans-serif;text-transform:uppercase;font-size:20px}
+.a{grid-column:1/6;grid-row:span 7}.b{grid-column:6/9;grid-row:span 4}.c{grid-column:9/13;grid-row:span 5}
+.d{grid-column:6/9;grid-row:span 5}.e{grid-column:9/13;grid-row:span 4}.f{grid-column:1/6;grid-row:span 7}
+.g{grid-column:6/9;grid-row:span 5}.h{grid-column:9/13;grid-row:span 5}
+
+.artists{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(var(--pad)*-1)}
+.artist{position:relative;height:86vh;min-height:520px;overflow:hidden}
+.artist>img{filter:grayscale(1) contrast(1.1);transition:filter .4s,transform .6s}
+.artist:hover>img{filter:none;transform:scale(1.04)}
+.artist div{position:absolute;inset:auto 0 0;padding:120px var(--pad) 44px;background:linear-gradient(transparent,var(--ink) 75%)}
+.artist h3{font-size:clamp(70px,10vw,170px)}
+.artist p{color:var(--soft);margin:12px 0 22px}
+
+.studio{position:relative;padding:0;margin-top:0}
+.studio img{height:78vh;min-height:440px;filter:brightness(.55) saturate(.8)}
+.studio blockquote{position:absolute;inset:auto var(--pad) 8% var(--pad);font-size:clamp(34px,5vw,84px)}
+
+.rates{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.rates li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.rates b{font-size:clamp(34px,4.6vw,72px)}
+.rates small{display:block;color:var(--soft);font-size:16px}
+.rates em{font-family:Anton,sans-serif;font-style:normal;font-size:clamp(34px,4.6vw,72px);color:var(--red-hi);white-space:nowrap}
+
+.visit{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;padding-bottom:110px}
+.visit p{color:var(--soft);margin:22px 0 28px;font-size:19px}
+footer{border-top:1px solid var(--line);padding:22px var(--pad);font-size:13px;color:var(--soft)}
+
+@media(max-width:900px){
+ nav ul{display:none}nav .mark{width:128px}
+ .wall{inset:-4% -30% 30% -30%}
+ .hero::after{background:linear-gradient(0deg,var(--ink) 38%,rgba(11,9,9,.55) 66%,rgba(11,9,9,.35))}
+ .hero-copy{justify-content:flex-end;padding-bottom:70px}
+ .work{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:6px}
+ .work figure{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+ .work .a{grid-column:1/-1}
+ .artists,.visit{grid-template-columns:1fr}
+ .artist{height:72vh}
+ .rates li{grid-template-columns:1fr;gap:6px}
+}
+
+/* UX pass */
+section,header{scroll-margin-top:76px}
+:focus-visible{outline:3px solid #ffd7a8;outline-offset:3px}
+.skip{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;color:#000;padding:10px 16px}.skip:focus{top:12px}
+nav{position:fixed;z-index:10;transition:background .25s,padding .25s}
+nav.solid,nav.open{background:rgba(11,9,9,.97);padding-top:10px;padding-bottom:10px;box-shadow:0 1px 0 var(--line)}
+nav ul a{display:block;padding:12px 0}
+.right{display:flex;gap:10px;align-items:center}
+.menu{display:none;background:none;border:1px solid #6d5d5a;color:var(--text);font:700 15px "DM Sans",sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
+.btn{min-height:48px;border:0;color:var(--text);font-family:"DM Sans",sans-serif;cursor:pointer}
+.pause{position:absolute;right:var(--pad);bottom:56px;z-index:2;background:rgba(0,0,0,.6);color:var(--text);border:1px solid #6d5d5a;min-height:40px;padding:0 14px;cursor:pointer;font-size:13px}
+.still .col,.still .band div{animation-play-state:paused}
+.band:hover div{animation-play-state:paused}
+.tabs{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.tabs a{min-height:46px;display:flex;align-items:center;padding:0 24px;border:1px solid #6d5d5a;font-weight:700}
+.tabs a[aria-current=true]{background:var(--red);border-color:var(--red)}
+.work figure{margin:0;cursor:zoom-in}
+.work figure button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.work figure button:focus-visible{outline:3px solid #ffd7a8;outline-offset:-3px}
+.work.all-of{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto}
+.work.all-of figure{aspect-ratio:3/4}
+dialog{margin:auto;border:0;background:var(--ink);color:var(--text);padding:14px;max-width:min(94vw,760px)}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{height:auto;max-height:74vh;object-fit:contain}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:22px 0;font-size:21px;font-weight:700}
+.faq p{color:var(--soft);padding-bottom:22px}
+form{display:grid;gap:18px;background:#151111;padding:clamp(22px,3vw,38px);border:1px solid var(--line)}
+label,legend{font-weight:700;font-size:15px}
+input,textarea{width:100%;margin-top:8px;background:#0b0909;border:1px solid #6d5d5a;color:var(--text);font:16px "DM Sans",sans-serif;padding:13px}
+fieldset{border:0}.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chips label{position:relative}.chips input{position:absolute;opacity:0;margin:0}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #6d5d5a;cursor:pointer}
+.chips input:checked+span{background:var(--red);border-color:var(--red)}
+.chips input:focus-visible+span{outline:3px solid #ffd7a8}
+.hint{color:var(--soft);font-size:14px}
+.visit{align-items:start}
+.visit .links a{display:inline-block;padding:10px 22px 10px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .menu{display:block}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);padding:0 var(--pad) 12px;border-bottom:1px solid var(--line)}
+ nav.open ul{display:flex}
+ .work.all-of{grid-template-columns:1fr 1fr}
+ .work.all-of figure{grid-column:auto}
+ .pause{top:92px;bottom:auto}
+}
+
+/* changes from the artists section down only */
+#artists .artists{gap:6px;margin:0}
+.artist{height:min(80vh,760px)}
+.artist>img{filter:grayscale(1) contrast(1.08) brightness(.92)}
+.artist div{padding:120px 32px 32px}
+.artist h3{font-size:clamp(64px,8vw,132px)}
+.artist p{min-height:1.6em}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.prices h2{font-size:clamp(56px,7.4vw,128px)}
+.prices .rates{margin-top:28px}
+.prices .rates li{padding:20px 0}
+.prices .rates b{font:700 20px "DM Sans",sans-serif;text-transform:none}
+.prices .rates em{font:500 16px "DM Sans",sans-serif;color:var(--soft);border:1px dashed #6d5d5a;padding:6px 12px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;padding:22px 0;font-size:20px;font-weight:700}
+.faq-list p{color:var(--soft);padding-bottom:22px}
+@media(max-width:900px){.prices{grid-template-columns:1fr}.artist{height:66vh}.artist p{min-height:0}}
+
+/* wide screens: logo sits between the links at the very top, then moves left */
+nav ul li{transition:transform .25s cubic-bezier(.23,1,.32,1)}
+@media(min-width:1024px){nav:not(.solid){background-image:linear-gradient(rgba(11,9,9,.75),transparent)}}
+nav .mark{display:block}
+@media(prefers-reduced-motion:reduce){nav ul li{transition:none}}
+
+/* artists: purple transfer stencil (made with a filter) that gets inked into the photo */
+.stencil img{filter:grayscale(1) contrast(1.6) brightness(1.35) sepia(1) hue-rotate(215deg) saturate(2.4)}
+.artist>img.rowan~div{text-align:right}
+#artists .artists{margin-top:32px}
+.stencil{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.stencil img{width:100%;height:100%;object-fit:cover}
+.armed .stencil{visibility:visible}
+.needle{position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--red-hi);opacity:0;pointer-events:none}
+.needle::before{content:"";position:absolute;inset:auto 0 100%;height:56px;background:linear-gradient(transparent,rgba(11,9,9,.5))}
+.reink{position:absolute;top:16px;right:16px;min-height:44px;padding:0 16px;font:700 14px "DM Sans",sans-serif;color:var(--text);background:rgba(11,9,9,.78);border:1px solid #6d5d5a;cursor:pointer;visibility:hidden;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.reink:active{transform:scale(.97)}
+.inked .reink{visibility:visible}
+
+/* wide screens: "The artists" sits between the photos and drops back on hover */
+#artists .artists{position:relative}
+@media(min-width:901px){
+ #artists .artists{margin-top:0}
+ #artists h2{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;font-size:clamp(64px,8vw,128px);line-height:.94;text-align:center;pointer-events:none;text-shadow:0 4px 28px rgba(11,9,9,.85);transition:opacity .25s ease,transform .3s cubic-bezier(.23,1,.32,1)}
+ #artists h2 span{display:block}
+ #artists .artists:has(.artist:hover) h2,#artists .artists:has(.artist:focus-within) h2{opacity:.1;transform:translate(-50%,-50%) scale(.82)}
+}
+@media(prefers-reduced-motion:reduce){#artists h2{transition:opacity .2s ease}}
+
+/* more of the studio red */
+.r{color:var(--red-hi);font-weight:400}
+nav.solid{border-bottom-color:var(--red)}
+.prices .rates,.prices .rates li,.faq-list,.faq-list details{border-color:var(--red)}
+.prices .rates em{border-color:var(--red-hi)}
+.faq-list summary::marker{color:var(--red-hi)}
+#visit{background:var(--red);margin-top:clamp(80px,9vw,150px);padding-bottom:clamp(80px,9vw,120px)}
+#visit p{color:var(--text)}
+#visit form{background:var(--ink);border-color:var(--ink)}
+#visit form p{color:var(--soft)}
+footer{border-top:0}
+
+/* booking block: equal space above and below, both halves centred */
+#visit{padding-top:clamp(40px,6vh,100px);padding-bottom:clamp(40px,6vh,100px);align-items:center;align-content:center}
+@media(min-width:901px){
+ #visit{grid-template-columns:1fr 1fr;min-height:calc(100vh - 134px)}
+ #visit>div:first-child{text-align:center}
+ #visit>div:first-child p{max-width:36em;margin-inline:auto}
+ #visit .links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px}
+ #visit .links a{padding-right:0}
+ #visit form{width:100%;max-width:640px;justify-self:center}
+}
+
+@media(max-width:900px){#artists h2{margin-bottom:22px}}
+
+/* phones: hamburger opens a full-screen menu */
+#sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:18px var(--pad) max(24px,env(safe-area-inset-bottom));background:var(--ink);color:var(--text);overflow-y:auto;transform-origin:top right;opacity:0;transform:scale(.96);transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1),display .2s allow-discrete,overlay .2s allow-discrete}
+#sheet[open]{display:flex;flex-direction:column;opacity:1;transform:none}
+@starting-style{#sheet[open]{opacity:0;transform:scale(.96)}}
+html:has(#sheet[open]){overflow:hidden}
+#sheet .top{display:flex;justify-content:space-between;align-items:center}
+#sheet .top img{width:128px;height:auto}
+#sheet ul{list-style:none;margin:auto 0;padding:20px 0}
+#sheet li{border-bottom:1px solid var(--red)}
+#sheet li a{display:block;padding:clamp(8px,1.8vh,18px) 0;font:400 clamp(34px,7vh,60px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+#sheet li a:active{color:var(--red-hi)}
+#sheet .foot{display:grid;gap:10px;text-align:center}
+.menu,#sheet .x{width:48px;height:48px;padding:0;background:rgba(11,9,9,.7);border:1px solid #6d5d5a;color:var(--text);cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.menu:active,#sheet .x:active{transform:scale(.95)}
+.menu i,#sheet .x i{display:block;width:22px;height:2px;margin:0 auto;background:currentColor}
+.menu i+i{margin-top:5px}
+#sheet .x i:first-child{transform:translateY(1px) rotate(45deg)}
+#sheet .x i+i{transform:translateY(-1px) rotate(-45deg)}
+@media(max-width:900px){.menu{display:block}nav .right .btn{display:none}nav ul,nav.open ul{display:none}}
+@media(prefers-reduced-motion:reduce){#sheet,#sheet[open]{transform:none;transition:opacity .2s ease}}
+
+/* reviews, merch, sister studio */
+.more{margin-top:28px}
+.artist div .btn{margin-top:4px}
+.quotes{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:6px;margin-top:32px}
+.quotes figure{background:#151111;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.quotes .lead{grid-row:span 2;background:var(--red)}
+.stars{color:var(--red-hi);letter-spacing:4px}
+.quotes .lead .stars{color:var(--text)}
+.quotes blockquote{font-size:19px;line-height:1.5;text-wrap:pretty}
+.quotes .lead blockquote{font-size:clamp(24px,2.8vw,40px);line-height:1.3;font-weight:700}
+.quotes figcaption{color:var(--soft);font-size:15px}.quotes figcaption b{color:var(--text);margin-right:8px}
+.quotes .lead figcaption{color:var(--text)}
+.lede{color:var(--soft);font-size:19px;margin-top:18px;max-width:34em}
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:32px}
+.shop img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.shop figcaption{padding:12px 0}.shop figcaption span{display:block;color:var(--soft);font-size:14px}
+.resin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(20px,4vw,56px);margin-top:clamp(56px,7vw,100px);border:1px solid var(--red);padding:clamp(24px,3vw,44px)}
+.resin img{width:260px;height:auto}
+.resin h3{font-size:clamp(30px,3.4vw,52px)}
+.resin p{color:var(--soft);margin-top:10px;max-width:38em}
+@media(max-width:900px){.quotes,.resin{grid-template-columns:1fr}.quotes .lead{grid-row:auto}.shop{grid-template-columns:1fr 1fr}.resin{justify-items:start}}
+@media(max-width:1180px) and (min-width:901px){nav ul{gap:22px}}
+
+@media(max-width:600px){.artist div{padding:120px 20px 24px}.artist div .btn{padding:14px 18px}}
+</style>
+
+<a class="skip" href="#work">Skip to the work</a>
+<nav id="nav">
+  <a class="mark" href="#"><img src="logo.svg" alt="iNK'D Studios"></a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#artists">Artists</a></li><li><a href="#rates">Rates</a></li><li><a href="#faq">FAQ</a></li><li><a href="#merch">Merch</a></li><li><a href="#visit">Visit</a></li></ul>
+  <div class="right"><a class="btn" href="#visit">Book now</a><button class="menu" id="menu" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false"><i></i><i></i><i></i></button></div>
+</nav>
+
+<dialog id="sheet" aria-label="Menu">
+  <div class="top"><img src="logo.svg" alt="iNK'D Studios"><button type="button" class="x" id="sheetShut" aria-label="Close menu" autofocus><i></i><i></i></button></div>
+  <ul><li><a href="#work">Work</a></li><li><a href="#artists">Artists</a></li><li><a href="#rates">Rates</a></li><li><a href="#faq">FAQ</a></li><li><a href="#merch">Merch</a></li><li><a href="#visit">Visit</a></li></ul>
+  <div class="foot"><a class="btn" href="#visit">Book now</a><a class="btn line" href="#work">See the work</a></div>
+</dialog>
+
+<header class="hero">
+  <div class="wall" id="wall"></div>
+  <div class="hero-copy">
+    <h1 class="big">Ink that<span class="script">stays with you.</span></h1>
+    <p>Custom tattoos by Ash and Rowan. Realism, neo-traditional, black &amp; grey.</p>
+    <div class="row"><a class="btn" href="#visit">Book now</a><a class="btn line" href="#work">See the work</a></div>
+  </div>
+  
+</header>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section id="work">
+  <h2 class="big">The <b class="r">work</b></h2>
+  <div class="tabs"><a href="#work">Highlights</a><a href="#work-ash">Ash</a><a href="#work-rowan">Rowan</a></div>
+  <div class="work" id="grid"></div>
+  </section>
+
+<section id="artists">
+  <div class="artists">
+    <h2 class="big">The <span class="r">artists</span></h2>
+    <article class="artist"><img class="ash" src="images/artist-1.jpg" alt="Ash"><span class="stencil" aria-hidden="true"><img class="ash" src="images/artist-1.jpg" alt=""></span><i class="needle" aria-hidden="true"></i><button class="reink" type="button" aria-label="Ink Ash again">Ink again</button><div><h3 class="big">Ash</h3><p>Realism, portraits and colour.</p><a class="btn" href="#work-ash">Ash's portfolio</a></div></article>
+    <article class="artist"><img class="rowan" src="images/artist-2.jpg" alt="Rowan"><span class="stencil" aria-hidden="true"><img class="rowan" src="images/artist-2.jpg" alt=""></span><i class="needle" aria-hidden="true"></i><button class="reink" type="button" aria-label="Ink Rowan again">Ink again</button><div><h3 class="big">Rowan</h3><p>Neo-traditional and heavy black work.</p><a class="btn" href="#work-rowan">Rowan's portfolio</a></div></article>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2 class="big">Client <b class="r">love</b></h2>
+  <div class="quotes">
+    <figure class="lead"><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote>“The portrait came out softer and sharper than I pictured. I keep catching myself looking at it.”</blockquote><figcaption><b>Sample review</b> Realism</figcaption></figure>
+    <figure class=""><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote>“Rowan drew my sleeve from a rough idea. Clean linework and a calm room.”</blockquote><figcaption><b>Sample review</b> Neo-traditional</figcaption></figure>
+    <figure class=""><div class="stars" role="img" aria-label="5 out of 5">★★★★★</div><blockquote>“Patient, precise and honest about what would age well. I booked the next one.”</blockquote><figcaption><b>Sample review</b> Black &amp; grey</figcaption></figure>
+  </div>
+  </section>
+
+<section id="rates" class="prices">
+  <div>
+    <h2 class="big r">Prices</h2>
+    <ul class="rates" style="margin-top:28px">
+      <li><div><b>Small piece</b><small>Script, symbols, fine line</small></div><em>From R800</em></li>
+      <li><div><b>Half-day session</b><small>Portraits and detailed work</small></div><em>From R2,500</em></li>
+      <li><div><b>Booking deposit</b><small>Comes off your final price</small></div><em>R400</em></li>
+    </ul>
+  </div>
+  <div id="faq">
+    <h2 class="big">Good to <b class="r">know</b></h2>
+    <div class="faq-list" style="margin-top:28px">
+      <details><summary>How much will my tattoo cost?</summary><p>It depends on size, detail, placement and time. Your artist quotes you after a free consultation.</p></details>
+      <details><summary>Do you need a deposit?</summary><p>Yes. A small deposit confirms your booking and comes off the final price.</p></details>
+      <details><summary>How old must I be?</summary><p>18 or older. Bring a valid photo ID. We do not tattoo minors.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="merch">
+  <h2 class="big">Wear the <b class="r">ink</b></h2>
+  <p class="lede">The first hoodie drop is coming soon. Limited runs featuring original studio artwork.</p>
+  <div class="shop"><figure><img loading="lazy" src="images/merch-1.jpg" alt="Machine Hoodie"><figcaption><b>Machine Hoodie</b><span>Charcoal</span></figcaption></figure><figure><img loading="lazy" src="images/merch-2.jpg" alt="Portrait Hoodie"><figcaption><b>Portrait Hoodie</b><span>Black</span></figcaption></figure><figure><img loading="lazy" src="images/merch-3.jpg" alt="Flash Hoodie"><figcaption><b>Flash Hoodie</b><span>Light grey</span></figcaption></figure><figure><img loading="lazy" src="images/merch-4.jpg" alt="Studio Hoodie"><figcaption><b>Studio Hoodie</b><span>Black</span></figcaption></figure></div>
+    <div class="resin">
+    <img loading="lazy" src="badge.svg" alt="">
+    <div><h3 class="big">Our print room</h3><p>Flash sheets and art prints from the studio walls, pulled in small runs.</p></div>
+    <a class="btn line" href="#visit">Ask about prints</a>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2 class="big">Come in</h2>
+    <p>12 Example Lane, Johannesburg.<br>Mon to Sat 10:00 to 18:00. Sunday by appointment.</p>
+  </div>
+  <form id="book">
+    <fieldset><legend>Who would you like?</legend><div class="chips">
+      <label><input type="radio" name="who" value="either" checked><span>Either</span></label>
+      <label><input type="radio" name="who" value="Ash"><span>Ash</span></label>
+      <label><input type="radio" name="who" value="Rowan"><span>Rowan</span></label></div></fieldset>
+    <label>Your idea<textarea name="idea" rows="3" placeholder="For example: black and grey lion"></textarea></label>
+    <label>Where on your body, and roughly how big<input name="where" placeholder="For example: forearm, hand sized"></label>
+    <button class="btn" type="submit">Preview booking message</button>
+    <span class="hint" id="sent" role="status" style="white-space:pre-line">Demo form. Nothing is sent.</span>
+  </form>
+</section>
+
+<footer>Portfolio concept. iNK'D Studios is a fictional studio; names, reviews, prices and address are made up. Photos from <a href="https://unsplash.com">Unsplash</a>; the people shown have no link to this concept.</footer>
+
+<dialog id="zoom" aria-label="Tattoo viewer">
+  <img id="zimg" alt="">
+  <div class="bar"><span id="zby"></span><div class="row"><button class="btn line" id="prev">Previous</button><button class="btn line" id="next">Next</button><button class="btn" id="like">Book this artist</button><button class="btn line" id="shut">Close</button></div></div>
+</dialog>
+<script>
+const u=n=>`images/tattoo-${n}.jpg`;
+const cols=[['04','15','09','17'],['05','19','12','21'],['16','08','10','14']];
+wall.innerHTML=cols.map(c=>'<div class="col">'+[...c,...c].map(n=>`<img src="${u(n)}" alt="">`).join('')+'</div>').join('');
+band.innerHTML=Array(2).fill(['Realism','Portraits','Neo-traditional','Black & grey','Fine line','Cover-ups']).flat().map(s=>`<span>${s}</span>`).join('');
+const mine={Ash:['05','04','12','09','10','08'],Rowan:['15','17','19','21','14','16']};
+const owner=n=>mine.Ash.includes(n)?'Ash':'Rowan';
+const picks=['05','15','12','17','19','04','21','09'];
+let shown=picks,at=0;
+function draw(){
+  const who={'#work-ash':'Ash','#work-rowan':'Rowan'}[location.hash];
+  shown=who?mine[who]:picks;
+  grid.className='work'+(who?' all-of':'');
+  grid.innerHTML=shown.map((n,i)=>`<figure class="${who?'':'abcdefgh'[i]}"><button data-i="${i}" aria-label="Enlarge tattoo by ${owner(n)}"><img loading="lazy" src="${u(n)}" alt="Tattoo by ${owner(n)}"></button><figcaption>${owner(n)}</figcaption></figure>`).join('');
+  document.querySelectorAll('.tabs a').forEach(t=>t.setAttribute('aria-current',t.hash===(who?location.hash:'#work')));
+  if(who){document.querySelector('#work').scrollIntoView();document.querySelector(`[name=who][value=${who}]`).checked=true;}
+}
+addEventListener('hashchange',draw);draw();
+function show(i){at=(i+shown.length)%shown.length;const n=shown[at];zimg.src=u(n);zimg.alt='Tattoo by '+owner(n);zby.textContent='By '+owner(n);}
+grid.onclick=e=>{const t=e.target.closest('[data-i]');if(t){show(+t.dataset.i);zoom.showModal();}};
+prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);shut.onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom)zoom.close();};
+zoom.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);};
+like.onclick=()=>{const who=owner(shown[at]);document.querySelector(`[name=who][value=${who}]`).checked=true;zoom.close();document.querySelector('#visit').scrollIntoView();};
+menu.onclick=()=>{sheet.showModal();menu.setAttribute('aria-expanded',true);};
+sheetShut.onclick=()=>sheet.close();
+sheet.addEventListener('close',()=>menu.setAttribute('aria-expanded',false));
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
+matchMedia('(min-width:901px)').addEventListener('change',e=>e.matches&&sheet.close());
+const mark=nav.querySelector('.mark'),links=[...nav.querySelectorAll('ul li')],wide=matchMedia('(min-width:1024px)');
+function place(){
+  mark.style.transform='';links.length&&links.forEach(l=>l.style.transform='');
+  if(!wide.matches||nav.classList.contains('solid'))return;
+  const mid=document.documentElement.clientWidth/2,big=1.4,room=mark.offsetWidth*big/2+28;
+  const k=Math.ceil(links.length/2),a=links[k-1],b=links[k];
+  const split=(a.offsetLeft+a.offsetWidth+b.offsetLeft)/2,half=(b.offsetLeft-a.offsetLeft-a.offsetWidth)/2;
+  links.forEach((l,i)=>l.style.transform=`translateX(${mid-split+(i<k?half-room:room-half)}px)`);
+  mark.style.transform=`translate(${mid-mark.offsetLeft-mark.offsetWidth/2}px,8px) scale(${big})`;
+}
+const top0=document.body.insertBefore(document.createElement('div'),document.body.firstChild);
+top0.style.cssText='position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none';
+new IntersectionObserver(([e])=>{const was=nav.classList.contains('solid');nav.classList.toggle('solid',!e.isIntersecting);place();
+  if(wide.matches&&was===e.isIntersecting)mark.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});}).observe(top0);
+addEventListener('resize',place);addEventListener('load',place);document.fonts.ready.then(place);
+
+book.onsubmit=e=>{e.preventDefault();const f=new FormData(book);
+  const msg=['Hi iNK\'D, I\'d like to book a consultation.',f.get('who')!=='either'&&'Artist: '+f.get('who'),f.get('idea')&&'Idea: '+f.get('idea'),f.get('where')&&'Placement and size: '+f.get('where')].filter(Boolean).join('\n');
+  sent.textContent=msg;};
+
+// stencil to ink: plays once when an artist scrolls into view
+{
+  const cards=[...document.querySelectorAll('.artist')];
+  function ink(card,delay=0){
+    const st=card.querySelector('.stencil'),nd=card.querySelector('.needle');
+    card.classList.add('armed');card.classList.remove('inked');
+    const o={duration:2200,delay,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'};
+    st.getAnimations().concat(nd.getAnimations()).forEach(a=>a.cancel());
+    nd.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${card.offsetHeight+3}px)`,opacity:1}],{...o,fill:'none',delay});
+    st.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(100% 0 0 0)'}],o).finished.then(a=>{card.classList.remove('armed');card.classList.add('inked');a.cancel();}).catch(()=>{});
+  }
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);ink(e.target,400+(innerWidth>900?cards.indexOf(e.target)*500:0));}),{threshold:.55});
+  cards.forEach(c=>{c.classList.add('armed');seen.observe(c);c.querySelector('.reink').onclick=()=>ink(c);});
+}
+</script>
+</html>
