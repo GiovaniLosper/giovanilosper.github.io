@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-label="Wild Marigold Florist">
+  <rect width="520" height="140" fill="#FBF5EC"/>
+  <g transform="translate(70 70)" fill="none" stroke="#6B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ring">
+      <ellipse cx="0" cy="-33" rx="9" ry="19"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(30)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(150)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(210)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(300)"/>
+      <ellipse cx="0" cy="-33" rx="9" ry="19" transform="rotate(330)"/>
+    </g>
+    <circle r="11" fill="#E8A33D" stroke="#6B1F33"/>
+    <path d="M-5 -2 C-2 -6 2 -6 5 -2" stroke-width="1.4"/>
+  </g>
+  <text x="140" y="68" font-family="'Cormorant Garamond','Playfair Display',Georgia,serif" font-size="50" font-weight="600" fill="#6B1F33" letter-spacing="0.5">Wild Marigold</text>
+  <g stroke="#6B1F33" stroke-width="1.4" fill="none" stroke-linecap="round">
+    <path d="M143 92 H168"/>
+    <path d="M382 92 H407"/>
+  </g>
+  <text x="176" y="98" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#6B1F33" letter-spacing="5.2">FLORIST</text>
+</svg>
